@@ -1,12 +1,140 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "repository": "https://github.com/xuarehere/agent-skills-hub",
-  "updated_at": "2026-11-18",
+  "updated_at": "2026-11-29",
+  "playbooks": [
+    {
+      "name": "01-github-oss-from-scratch",
+      "track": "general",
+      "path": "playbooks/01-github-oss-from-scratch.md",
+      "summary": "Build and launch a brand-new GitHub open-source repository from 0 to verified v1.0.0 release (Kiro-agnostic)."
+    },
+    {
+      "name": "02-existing-project-opensource",
+      "track": "general",
+      "path": "playbooks/02-existing-project-opensource.md",
+      "summary": "Sanitize an existing repository, prevent remote token/PII leaks, isolate dual remotes, and open-source cleanly (Kiro-agnostic)."
+    },
+    {
+      "name": "03-product-rnd-lifecycle",
+      "track": "general",
+      "path": "playbooks/03-product-rnd-lifecycle.md",
+      "summary": "Daily engineering lifecycle: spec -> red/green -> PBT invariants, light/dark UI contrast, SVG diagrams, POSIX state hygiene, and multi-OS CI."
+    },
+    {
+      "name": "04-kiro-2026-contest-prep",
+      "track": "contest-overlay",
+      "path": "playbooks/04-kiro-2026-contest-prep.md",
+      "summary": "Optional low-frequency hackathon overlay for wrapping an already-working project for Kiro 2026 / Devpost submission."
+    }
+  ],
   "skills": [
+    {
+      "name": "oss-project-governance",
+      "display_name": "OSS Project Governance & Security",
+      "track": "general",
+      "scenarios": [
+        "github-oss-from-scratch",
+        "existing-project-opensource"
+      ],
+      "version": "1.0.0",
+      "origin": "gemini-antigravity",
+      "compatible_platforms": [
+        "antigravity",
+        "gemini",
+        "codex",
+        "gpt",
+        "claude-code",
+        "cursor"
+      ],
+      "skill_path": "skills/oss-project-governance",
+      "plugin_manifest": "plugins/oss-project-governance/plugin.json",
+      "agents": [
+        "agents/oss-security-auditor.md"
+      ],
+      "tags": [
+        "open-source",
+        "security",
+        "secret-scan",
+        "git-remotes",
+        "governance"
+      ],
+      "summary": "Universal Kiro-agnostic open-source governance: repo blueprint (0->1 and existing repos), staged/unpushed secret & PII scanning, API redaction, and safe public/private Git remote syncing."
+    },
+    {
+      "name": "product-engineering-lifecycle",
+      "display_name": "Product Engineering Lifecycle & Quality Gates",
+      "track": "general",
+      "scenarios": [
+        "github-oss-from-scratch",
+        "product-rnd-lifecycle"
+      ],
+      "version": "1.0.0",
+      "origin": "gemini-antigravity",
+      "compatible_platforms": [
+        "antigravity",
+        "gemini",
+        "codex",
+        "gpt",
+        "claude-code",
+        "cursor"
+      ],
+      "skill_path": "skills/product-engineering-lifecycle",
+      "plugin_manifest": "plugins/product-engineering-lifecycle/plugin.json",
+      "agents": [],
+      "tags": [
+        "engineering",
+        "testing",
+        "ui-contrast",
+        "svg",
+        "zero-pollution",
+        "cross-platform"
+      ],
+      "summary": "Framework-neutral engineering discipline: behavior contract -> failing test -> implementation, Playwright light/dark WCAG contrast checks, programmatic SVG inspection, idempotent atomic state mutation, and Windows/POSIX CI hygiene."
+    },
+    {
+      "name": "bilingual-oss-release",
+      "display_name": "Bilingual OSS Release & CI Gate",
+      "track": "general",
+      "scenarios": [
+        "github-oss-from-scratch",
+        "existing-project-opensource",
+        "product-rnd-lifecycle"
+      ],
+      "version": "1.0.0",
+      "origin": "gemini-antigravity",
+      "compatible_platforms": [
+        "antigravity",
+        "gemini",
+        "codex",
+        "gpt",
+        "claude-code",
+        "cursor"
+      ],
+      "skill_path": "skills/bilingual-oss-release",
+      "plugin_manifest": "plugins/bilingual-oss-release/plugin.json",
+      "agents": [
+        "agents/oss-release-gatekeeper.md"
+      ],
+      "tags": [
+        "i18n",
+        "bilingual",
+        "release",
+        "github-actions",
+        "sha256"
+      ],
+      "summary": "English-first internationalization with EN/zh-CN toggle and doc-pair parity, auto-detected multi-stack release version checking, safe tagging, multi-OS CI monitoring, and SHA256SUMS.txt verification."
+    },
     {
       "name": "release-material-packager",
       "display_name": "Release Material Packager",
-      "version": "1.0.0",
+      "track": "general",
+      "scenarios": [
+        "existing-project-opensource",
+        "product-rnd-lifecycle",
+        "kiro-2026-contest"
+      ],
+      "version": "1.1.0",
       "origin": "gemini-antigravity",
       "compatible_platforms": [
         "antigravity",
@@ -29,7 +157,37 @@
         "ffmpeg",
         "git-tag"
       ],
-      "summary": "End-to-end release material consolidation: illustrated multi-module whitepapers, MD5-deduplicated test inputs, H.264 case videos, live Playwright+ffmpeg walkthrough recordings, automated quality gates, and multi-remote Git release tagging."
+      "summary": "End-to-end release material consolidation: illustrated multi-module whitepapers, programmatic SVGs, MD5-deduplicated test inputs, H.264 case videos, live Playwright+ffmpeg walkthroughs, automated quality gates, and token-safe Git release syncing."
+    },
+    {
+      "name": "kiro-2026-contest-overlay",
+      "display_name": "Kiro 2026 Contest Overlay",
+      "track": "contest-overlay",
+      "scenarios": [
+        "kiro-2026-contest"
+      ],
+      "version": "1.0.0",
+      "origin": "gemini-antigravity",
+      "compatible_platforms": [
+        "antigravity",
+        "gemini",
+        "codex",
+        "gpt",
+        "claude-code",
+        "cursor"
+      ],
+      "skill_path": "skills/kiro-2026-contest-overlay",
+      "plugin_manifest": "plugins/kiro-2026-contest-overlay/plugin.json",
+      "agents": [
+        "agents/kiro-contest-producer.md"
+      ],
+      "tags": [
+        "hackathon",
+        "kiro-2026",
+        "devpost",
+        "contest-overlay"
+      ],
+      "summary": "Optional low-frequency hackathon overlay for wrapping an already-working product with non-intrusive .kiro specs/steering/hooks/agents/power, judge guides, demo video prep, and Human-in-the-Loop Devpost submission."
     }
   ]
 }

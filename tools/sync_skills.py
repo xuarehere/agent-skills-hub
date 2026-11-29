@@ -152,19 +152,27 @@ def cmd_list(_args: argparse.Namespace) -> None:
     print(f"Agent Skills Hub Registry ({len(skills)} skill(s), updated {reg.get('updated_at', '-')}):\n")
     for s in skills:
         name = s["name"]
+        track = s.get("track", "general")
         agy_ok = (PLATFORM_DIRS["antigravity_plugins"] / name / "plugin.json").is_file()
         codex_ok = (PLATFORM_DIRS["codex_skills"] / name / "SKILL.md").is_file()
         claude_ok = (PLATFORM_DIRS["claude_skills"] / name / "SKILL.md").is_file()
         print(
-            f"  - {name} (v{s.get('version', '1.0.0')}) | origin={s.get('origin', 'custom')} "
+            f"  - {name} (v{s.get('version', '1.0.0')}, track={track}) | origin={s.get('origin', 'custom')} "
             f"| installed: [antigravity={'Y' if agy_ok else 'N'}, codex={'Y' if codex_ok else 'N'}, claude={'Y' if claude_ok else 'N'}]"
         )
         print(f"    {s.get('summary', '')}")
+    playbooks = reg.get("playbooks", [])
+    if playbooks:
+        print("\nScenario Playbooks:")
+        for pb in playbooks:
+            print(f"  - {pb['name']} [{pb.get('track', 'general')}]: {pb.get('summary', '')}")
 
 
 def cmd_install(args: argparse.Namespace) -> None:
     reg = load_registry()
     entries = reg.get("skills", [])
+    if getattr(args, "track", "all") != "all":
+        entries = [e for e in entries if e.get("track", "general") == args.track]
     if args.name:
         entries = [e for e in entries if e["name"] == args.name]
         if not entries:
@@ -242,6 +250,8 @@ def main() -> None:
 
     p_inst = sub.add_parser("install", help="Install skills from hub into local agent platforms")
     p_inst.add_argument("--target", choices=["antigravity", "codex", "claude", "all"], required=True)
+    p_inst.add_argument("--track", choices=["general", "contest-overlay", "all"], default="all",
+                        help="Filter by track: general (everyday OSS/R&D), contest-overlay (hackathon-only), or all")
     p_inst.add_argument("--name", default="", help="Optional single skill name")
     p_inst.add_argument("--dry-run", action="store_true", help="Preview actions without copying")
 

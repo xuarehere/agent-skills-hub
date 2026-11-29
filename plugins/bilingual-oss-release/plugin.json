@@ -1,0 +1,12 @@
+{
+  "name": "bilingual-oss-release",
+  "displayName": "Bilingual OSS Release & CI Gate",
+  "version": "1.0.0",
+  "description": "English-first internationalization with EN/zh-CN toggle and doc-pair parity, auto-detected release version consistency checks, and multi-platform GitHub Release + SHA256SUMS verification.",
+  "repository": "https://github.com/xuarehere/agent-skills-hub",
+  "suggestedPrompts": [
+    "Check release version consistency across manifests, CHANGELOG, and bilingual READMEs before tagging",
+    "Verify EN and zh-CN i18n catalogs and paired documentation have zero drift",
+    "Monitor the multi-platform CI matrix and verify published SHA256SUMS.txt assets on GitHub Release"
+  ]
+}

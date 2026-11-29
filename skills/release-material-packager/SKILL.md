@@ -25,7 +25,7 @@ it as a verified, tagged Git release.
 - **Target release tag** (`release_tag`): Semantic version tag (e.g., `v1.3`). Inspect `git tag -l` first to follow existing naming conventions.
 - **Media & data sources** (optional): Local or SSH paths containing raw test inputs, H.264 result videos, screenshots, and real CSV/JSON telemetry.
 - **Live demo URL** (optional): Web portal URL + test credentials if interactive walkthrough screencasts should be recorded.
-- **Sync targets** (optional): Git remotes (check `git remote -v`) and any target edge/deployment host.
+- **Sync targets** (optional): Git remotes (check `git remote` names only—**never** run `git remote -v` in automated logs to avoid leaking embedded tokens) and any target edge/deployment host.
 
 See [examples/release_manifest.example.json](./examples/release_manifest.example.json) for a concrete structured input schema.
 
@@ -45,10 +45,11 @@ See [examples/release_manifest.example.json](./examples/release_manifest.example
 ## 6-Stage Execution Procedure
 
 ### Stage 1: Inventory & Deduplicate Source Materials
-1. Inspect existing `git tag -l`, `git remote -v`, `.gitignore`, and existing `docs/`.
+1. Inspect existing `git tag -l`, `git remote`, `.gitignore`, and existing `docs/`.
 2. Inventory screenshots, algorithm output videos, real telemetry/CSV outputs, and **raw test input media** (both built-in samples and custom uploaded test clips).
 3. Compute MD5 hashes on candidate input files before copying so identical files are never stored twice.
 4. Check `.gitignore` for broad ignores (`*.mp4`, `*.avi`) and prepare narrow allowlist rules (`!docs/demos/videos/*.mp4`, `!docs/demos/inputs/*.mp4`, `!docs/demos/inputs/*.avi`).
+5. Prefer programmatic zero-overlap SVG generators (visually verified in Chromium in dark/light renderings) over brittle hand-drawn diagrams for architecture illustrations.
 
 ### Stage 2: Archive Assets & Record Live Interactive Demos
 1. Create `docs/demos/{images,videos,data,inputs}`.
@@ -76,14 +77,16 @@ python ./scripts/verify_release_bundle.py --root "<workspace>"
 - Every `.mp4` in `docs/demos/videos/` is verified `codec=h264`, `pix_fmt=yuv420p`, `size_mb < 50.0`.
 - Zero MD5-duplicate files inside `docs/demos/inputs/`.
 - No unintended large binary (`> 50 MB`) staged for Git push.
+- Secret/PII hygiene verified (zero tokens, internal IPs, or local user paths) and `SHA256SUMS.txt` generated/checked when shipping binary release archives.
 
 ### Stage 5: Commit, Annotated Tag & Multi-Remote Sync
-1. Update `.gitignore` with narrow allowlist rules for `docs/demos/videos/` and `docs/demos/inputs/`.
-2. Stage only intentional release files (`git add .gitignore README.md docs/`), inspect `git status -s`, and commit with a clear conventional commit message.
-3. Create an annotated tag with rich release notes:
+1. Confirm explicit maintainer approval before pushing commits/tags or deploying to external hosts.
+2. Update `.gitignore` with narrow allowlist rules for `docs/demos/videos/` and `docs/demos/inputs/`.
+3. Stage only intentional release files (`git add .gitignore README.md docs/`), inspect `git status -s`, scan staged changes, and commit with a clear conventional commit message.
+4. Create an annotated tag with rich release notes:
    `git tag -a <tag> -m "Release <tag>: ..."`
-4. Push branch and tag to every configured remote.
-5. If a target deployment host is configured, pull the commit and fetch tags there and verify service health.
+5. Push branch and tag safely (`git push <remote> <branch>` / tag; if a `private` remote retains older pre-OSS history, sync via `private <branch>:public-main` rather than blind `--force`).
+6. If a target deployment host is configured, pull the commit and fetch tags there and verify service health.
 
 ### Stage 6: Final Handoff Report
 Provide a concise summary linking directly to:

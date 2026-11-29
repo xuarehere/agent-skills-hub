@@ -1,7 +1,7 @@
 {
   "name": "release-material-packager",
   "displayName": "Release Material Packager",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "End-to-end release material consolidation kit: generates illustrated technical whitepapers, archives & deduplicates test input/output media, records 1280x720 H.264 browser walkthrough demos, validates links/codecs, tags releases, and syncs Git remotes.",
   "repository": "https://github.com/xuarehere/agent-skills-hub",
   "suggestedPrompts": [

@@ -6,12 +6,12 @@
 
 ---
 
-## 1. 设计理念：单一事实源 + 多平台自动装配
+## 1. 设计理念：双轨解耦（通用工程核心 vs 按需参赛叠加）
 
 ```mermaid
 flowchart TB
-    HUB["agent-skills-hub (Single Source of Truth)<br/>skills/ · agents/ · plugins/ · registry.json"]
-    SYNC["tools/sync_skills.py<br/>install (同步到本机多平台) · harvest (从本机回收更新) · security_scan (安检脱敏)"]
+    HUB["agent-skills-hub (Single Source of Truth)<br/>Track A 通用核心 · Track B 按需参赛叠加 · playbooks/ · registry.json"]
+    SYNC["tools/sync_skills.py<br/>install --track general / all · harvest · security_scan"]
 
     AGY["Gemini / Antigravity<br/>~/.gemini/config/plugins/"]
     GPT["OpenAI GPT / Codex<br/>~/.codex/skills/"]
@@ -23,63 +23,75 @@ flowchart TB
     SYNC <--> CLAUDE
 ```
 
-- **单一事实源（Single Source of Truth）**：所有技能统一维护在 `skills/<name>/`，子代理角色统一维护在 `agents/<name>.md`，跨平台元信息统一登记在 [registry.json](./registry.json)。
-- **双向同步**：
-  - `install`：从本仓库一键装配到本机 Antigravity / Codex / Claude 等各智能体目录；
-  - `harvest`：当你在 GPT/Codex、Gemini/Antigravity 或 Claude 中打磨出新技能或更新了现有技能，一条命令即可回收同步回本仓库并自动刷新 `registry.json`。
-- **公开安全门禁**：推送前自动执行 [tools/security_scan.py](./tools/security_scan.py)，拦截个人绝对路径、内网 IP、Token、私钥或测试密码，保障 Public 仓库长期安全洁净。
+为兼顾**日常高复用强泛化能力**与**低频特定参赛包装**：
+- **Track A · 通用工程核心层（完全 Kiro-agnostic / 零领域绑定）**：面向从零创建 GitHub 开源项目、已有项目开源治理、以及日常全生命周期产品研发、UI 对比度检查、跨平台 CI 与双语发布，不依赖任何 Kiro 或代理领域概念。
+- **Track B · 参赛专项叠加层（按需挂载 / 默认休眠）**：面向“产品已基本开发成型，需临时包装参加 Kiro 2026 / Devpost 等黑客松”，按需加载而不污染 Track A。
 
 ---
 
-## 2. 已收录技能与子代理清单
+## 2. 按场景快速索引 (`playbooks/`)
 
-| 名称 | 类型 | 版本 | 来源生态 | 兼容平台 | 核心能力与说明 |
-| :--- | :---: | :---: | :---: | :--- | :--- |
-| **[release-material-packager](./skills/release-material-packager/SKILL.md)** | Skill + Plugin | `1.0.0` | Gemini / Antigravity | Antigravity · Codex/GPT · Claude · Cursor | 版本研发完成后的端到端材料固化：撰写多模块图文技术白皮书、MD5 去重归档原始测试输入与 H.264 案例视频、Playwright+ffmpeg 自动录制 720p H.264 交互演示、零断链/编码质检门禁、Git 打标与多远端同步 |
-| **[release-packager](./agents/release-packager.md)** | Subagent | `1.0.0` | Gemini / Antigravity | Antigravity · Claude Code | 基于上述技能的自主打包交付子代理，支持独立上下文全流程执行 |
-
-> 详细目录与结构化字段见 [registry.json](./registry.json)。
+| 适用场景 | 所属轨道 | 入口指南 | 串联核心能力 |
+| :--- | :---: | :--- | :--- |
+| **从零开发并开源 GitHub 项目** | Track A (通用) | [01-github-oss-from-scratch.md](./playbooks/01-github-oss-from-scratch.md) | `oss-project-governance` → `product-engineering-lifecycle` → `bilingual-oss-release` |
+| **将已有项目安全脱敏并开源** | Track A (通用) | [02-existing-project-opensource.md](./playbooks/02-existing-project-opensource.md) | `oss-security-auditor` → `oss-project-governance` → `bilingual-oss-release` |
+| **日常产品全生命周期研发与交付** | Track A (通用) | [03-product-rnd-lifecycle.md](./playbooks/03-product-rnd-lifecycle.md) | `product-engineering-lifecycle` → `bilingual-oss-release` / `release-material-packager` |
+| **项目成型后参与 Kiro 2026 竞赛** | Track B (按需) | [04-kiro-2026-contest-prep.md](./playbooks/04-kiro-2026-contest-prep.md) | Track A 基线 + `kiro-2026-contest-overlay` + `kiro-contest-producer` |
 
 ---
 
-## 3. 快速上手（Quick Start）
+## 3. 已收录技能与子代理清单
+
+### Track A · 通用工程核心（日常高频 · 零 Kiro 绑定）
+
+| 名称 | 类型 | 版本 | 兼容平台 | 核心能力与泛化脚本 |
+| :--- | :---: | :---: | :--- | :--- |
+| **[oss-project-governance](./skills/oss-project-governance/SKILL.md)** | Skill + Plugin | `1.0.0` | Antigravity · Codex · Claude · Cursor | 通用 0→1 开源脚手架与既有仓库脱敏、双远端防误覆（`public`/`private` 镜像同步）、无损秘钥治理 + 泛化扫描脚本 [check_secret_hygiene.py](./skills/oss-project-governance/scripts/check_secret_hygiene.py) |
+| **[product-engineering-lifecycle](./skills/product-engineering-lifecycle/SKILL.md)** | Skill + Plugin | `1.0.0` | Antigravity · Codex · Claude · Cursor | 行为规格 → 失败测试 → 不变量/回归锁定、Playwright 明暗 WCAG 对比度与响应式溢出质检 [check_ui_contrast.py](./skills/product-engineering-lifecycle/scripts/check_ui_contrast.py)、程序化零重叠 SVG 架构图、幂等防残留状态机与 Windows/POSIX CI 避坑 |
+| **[bilingual-oss-release](./skills/bilingual-oss-release/SKILL.md)** | Skill + Plugin | `1.0.0` | Antigravity · Codex · Claude · Cursor | 英文优先默认 + 无损中英切换、双语文档对同步、跨技术栈自动探测版本校验 [check_release_versions.py](./skills/bilingual-oss-release/scripts/check_release_versions.py)、多平台 CI 门禁与 `SHA256SUMS.txt` 发布验收 |
+| **[release-material-packager](./skills/release-material-packager/SKILL.md)** | Skill + Plugin | `1.1.0` | Antigravity · Codex · Claude · Cursor | 多模块图文白皮书、MD5 去重归档、Playwright+ffmpeg 720p H.264 演示录制、零断链/编码检查、token 安全型多远端打标同步 |
+| **[oss-security-auditor](./agents/oss-security-auditor.md)** | Subagent | `1.0.0` | Antigravity · Claude Code | 只读开源安全与双远端防泄漏审计子代理（禁止 `git remote -v` / 原始秘钥读取） |
+| **[oss-release-gatekeeper](./agents/oss-release-gatekeeper.md)** | Subagent | `1.0.0` | Antigravity · Claude Code | 通用版本一致性、i18n 对称性、全平台测试与 `SHA256SUMS.txt` 发布门禁子代理 |
+| **[release-packager](./agents/release-packager.md)** | Subagent | `1.0.0` | Antigravity · Claude Code | 交付白皮书、媒体质检与打包发布自主子代理 |
+
+### Track B · 按需参赛叠加层（低频使用 · 可选安装）
+
+| 名称 | 类型 | 版本 | 兼容平台 | 核心能力 |
+| :--- | :---: | :---: | :--- | :--- |
+| **[kiro-2026-contest-overlay](./skills/kiro-2026-contest-overlay/SKILL.md)** | Skill + Plugin (`disabled: true`) | `1.0.0` | Antigravity · Codex · Claude · Cursor | 为已完成研发的产品非侵入叠加 `.kiro/`（specs/steering/hooks/agent/power）、裁判导航、零登录试玩、16:9 视觉素材及 Devpost / 视频门户 Human-in-the-Loop 提交流程 |
+| **[kiro-contest-producer](./agents/kiro-contest-producer.md)** | Subagent | `1.0.0` | Antigravity · Claude Code | Kiro 2026 / 黑客松参赛打包与门户提交流程协作子代理 |
+
+> 完整结构化元信息见 [registry.json](./registry.json)。
+
+---
+
+## 4. 快速上手（Quick Start）
 
 ```bash
 # 1. 克隆本公开仓库
 git clone https://github.com/xuarehere/agent-skills-hub.git
 cd agent-skills-hub
 
-# 2. 查看当前收录的全部技能与本机安装状态
+# 2. 查看全部技能、轨道分类与本机安装状态
 python tools/sync_skills.py list
 
-# 3. 一键安装同步到本机指定智能体（支持 antigravity | codex | claude | all）
-python tools/sync_skills.py install --target antigravity
-python tools/sync_skills.py install --target codex
-# 或一次性同步全部本机已安装的智能体平台：
-python tools/sync_skills.py install --target all
+# 3. 推荐日常研发安装：仅同步 Track A（通用工程核心，不包含低频参赛 Skill）
+python tools/sync_skills.py install --target all --track general
+
+# 4. 当项目完成、需要准备 Kiro 2026 等黑客松参赛时，按需单独挂载 Track B：
+python tools/sync_skills.py install --target all --name kiro-2026-contest-overlay
 ```
 
-### 从 GPT / Gemini / Claude 回收新技能并推送到本仓库
+### 从 GPT / Gemini / Claude 回收更新并安全检查
 
 ```bash
-# 从 OpenAI Codex / GPT 回收更新的技能到仓库
-python tools/sync_skills.py harvest --source codex --name <skill-name>
-
-# 从 Antigravity / Gemini 回收更新的技能到仓库
-python tools/sync_skills.py harvest --source antigravity --name <skill-name>
-
-# 推送前执行公开安全扫描（必须 0 告警）
+python tools/sync_skills.py harvest --source <codex|antigravity|claude> --name <skill-name>
 python tools/security_scan.py --root .
-
-# 提交并推送至 GitHub
-git add .
-git commit -m "feat(skills): sync <skill-name> from <source>"
-git push origin main
 ```
 
 ---
 
-## 4. 各智能体平台适配文档
+## 5. 各智能体平台适配文档
 
 - **Google Gemini / Antigravity**：[adapters/antigravity-gemini.md](./adapters/antigravity-gemini.md)
 - **OpenAI GPT / Codex**：[adapters/codex-gpt.md](./adapters/codex-gpt.md)
@@ -88,6 +100,6 @@ git push origin main
 
 ---
 
-## 5. License
+## 6. License
 
 本项目基于 [MIT License](./LICENSE) 开源，欢迎自由复用、改进与跨平台同步。

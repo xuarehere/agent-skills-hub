@@ -1,0 +1,12 @@
+{
+  "name": "kiro-2026-contest-overlay",
+  "displayName": "Kiro 2026 Contest Overlay",
+  "version": "1.0.0",
+  "disabled": true,
+  "description": "Optional low-frequency hackathon overlay for wrapping completed projects with .kiro/ specs/hooks/agents/power, judge docs, demo video packaging, and Devpost HIL submission.",
+  "repository": "https://github.com/xuarehere/agent-skills-hub",
+  "suggestedPrompts": [
+    "Wrap this completed project with non-intrusive .kiro specs, steering, hooks, agent, and a judge guide for Kiro 2026",
+    "Audit Devpost submission readiness, English showcase copy, 16:9 visuals, and zero-login demo instructions"
+  ]
+}

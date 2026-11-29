@@ -1,0 +1,12 @@
+{
+  "name": "oss-project-governance",
+  "displayName": "OSS Project Governance & Security",
+  "version": "1.0.0",
+  "description": "Universal open-source repository scaffolding, secret/PII hygiene scanning, API redaction standards, and safe public/private Git remote synchronization.",
+  "repository": "https://github.com/xuarehere/agent-skills-hub",
+  "suggestedPrompts": [
+    "Audit this repository for secrets, internal IPs, and open-source readiness before publishing to GitHub",
+    "Scaffold LICENSE, SECURITY.md, CONTRIBUTING.md, CHANGELOG.md, and vendor-neutral AGENTS.md for a new OSS repo",
+    "Safely sync sanitized public main commits with a diverged private remote without force-pushing"
+  ]
+}

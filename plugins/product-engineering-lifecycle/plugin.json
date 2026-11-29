@@ -1,0 +1,12 @@
+{
+  "name": "product-engineering-lifecycle",
+  "displayName": "Product Engineering Lifecycle & Quality Gates",
+  "version": "1.0.0",
+  "description": "Vendor-neutral R&D workflow: behavior specs -> failing tests -> PBT invariants, Playwright light/dark WCAG contrast checks, programmatic SVG diagrams, and atomic zero-pollution state patterns.",
+  "repository": "https://github.com/xuarehere/agent-skills-hub",
+  "suggestedPrompts": [
+    "Run light/dark WCAG contrast and responsive overflow checks against the local web app",
+    "Design an atomic rollback + marker-separated state manager that cleanly uninstalls without resurrecting legacy config",
+    "Execute our spec -> failing test -> implementation -> verification loop safely across Windows and Linux"
+  ]
+}
