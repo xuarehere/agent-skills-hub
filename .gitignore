@@ -18,5 +18,6 @@ Thumbs.db
 *.key
 *_token*
 *secret*
+!skills/*/scripts/*.py
 tmp/
 *.log
